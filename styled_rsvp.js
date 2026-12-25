@@ -1,25 +1,65 @@
 
+
 document.getElementById('form').addEventListener('submit', function(event) {
-    document.getElementById('submit').classList.add('is-loading');
+
     event.preventDefault();
-    var name = this.elements.name.value;
+
+    var button = document.getElementById('submit');
+    button.classList.add('is-loading');
+
+    var name = this.elements.name.value.trim();
+
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'https://script.google.com/macros/s/AKfycbyF7CukgcbpxrHFImNVjyIhPVLYVdDKjnfeL79CRx3KFAXdTwfD8-hwnVgwURWgabvPOg/exec?name=' + name, true);
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-        document.getElementById('submit').classList.remove('is-loading');
-        var idAndNames = xhr.responseText;
-        if (idAndNames === "Name not found") {
-          document.getElementById('output').innerHTML = `<div class="notification is-danger">Couldn't find guest name.</div>`;
-        } else if (idAndNames === "Already RSVPd"){
-          document.getElementById('output').innerHTML = `<div class="notification is-danger">This guest has already submitted an RSVP.</div>`;
+
+    var url = 'https://script.google.com/macros/s/AKfycbyF7CukgcbpxrHFImNVjyIhPVLYVdDKjnfeL79CRx3KFAXdTwfD8-hwnVgwURWgabvPOg/exec?name=' + encodeURIComponent(name);
+
+    xhr.open('GET', url, true);
+    xhr.timeout = 15000;
+
+    xhr.onload = function() {
+        button.classList.remove('is-loading');
+
+        if (xhr.status === 200) {
+            var idAndNames = xhr.responseText.trim();
+
+            if (idAndNames === "Name not found") {
+                document.getElementById('output').innerHTML =
+                    '<div class="notification is-danger">Couldn\'t find guest name.</div>';
+
+            } else if (idAndNames === "Already RSVPd") {
+                document.getElementById('output').innerHTML =
+                    '<div class="notification is-danger">This guest has already submitted an RSVP.</div>';
+
+            } else if (idAndNames === "" || idAndNames.includes("<")) {
+                document.getElementById('output').innerHTML =
+                    '<div class="notification is-danger">Unexpected response from server. Check your Apps Script deployment.</div>';
+
+            } else {
+                create_rsvpPage1(idAndNames);
+            }
+
         } else {
-          create_rsvpPage1(idAndNames);
+            document.getElementById('output').innerHTML =
+                '<div class="notification is-danger">Server error: ' + xhr.status + '</div>';
         }
-      }
     };
+
+    xhr.onerror = function() {
+        button.classList.remove('is-loading');
+        document.getElementById('output').innerHTML =
+            '<div class="notification is-danger">Could not connect to Google. Check your Apps Script deployment and permissions.</div>';
+    };
+
+    xhr.ontimeout = function() {
+        button.classList.remove('is-loading');
+        document.getElementById('output').innerHTML =
+            '<div class="notification is-danger">Request timed out. Google did not respond.</div>';
+    };
+
     xhr.send();
-  });
+
+});
+
 
 function create_rsvpPage1(idAndNames){
   const data = [];
