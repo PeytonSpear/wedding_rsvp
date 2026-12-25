@@ -11,7 +11,7 @@ document.getElementById('form').addEventListener('submit', function(event) {
 
     var xhr = new XMLHttpRequest();
 
-    var url = 'https://script.google.com/macros/s/AKfycbyNL3BUwcn9mT7Giy-zRAelqGoYt27bn2rRa8vgmKUoNuczj5qr854L4XflHbbmlavj/exec?name=' + encodeURIComponent(name);
+    var url = 'https://script.google.com/macros/s/AKfycbwSP77UXy9YP7d-JXoKjb7FuzXmJOBRGTygvNgbgNVzNlLffWGNomSzy1lR8B8bPy8rnw/exec?name=' + encodeURIComponent(name);
 
     xhr.open('GET', url, true);
     xhr.timeout = 15000;
@@ -118,7 +118,7 @@ function create_rsvpPage1(idAndNames){
 }
 
 function submitForm(data) {
-  const url = 'https://script.google.com/macros/s/AKfycbyNL3BUwcn9mT7Giy-zRAelqGoYt27bn2rRa8vgmKUoNuczj5qr854L4XflHbbmlavj/exec';
+  const url = 'https://script.google.com/macros/s/AKfycbwSP77UXy9YP7d-JXoKjb7FuzXmJOBRGTygvNgbgNVzNlLffWGNomSzy1lR8B8bPy8rnw/exec';
   const xhr = new XMLHttpRequest();
   xhr.open('POST', url);
   xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
